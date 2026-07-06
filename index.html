@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.Sc. Fashion Design &mdash; Course Curriculum | Invertis University</title>
+<meta name="description" content="An interactive walkthrough of the B.Sc. Fashion Design CBCS curriculum at Invertis University &mdash; six semesters, forty-seven courses, one collection at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450;1,9..144,600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="tape-rail" aria-hidden="true">
+  <div class="tape-fill" id="tapeFill"></div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Invertis University &middot; CBCS Curriculum, Session 2020&ndash;21</p>
+    <h1 class="hero-title">
+      <span class="hero-line">B.Sc.</span>
+      <span class="hero-line hero-line--accent">Fashion Design</span>
+    </h1>
+    <svg class="seam" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="12" x2="600" y2="12" class="seam-line" />
+    </svg>
+    <p class="hero-copy" id="visionCopy">Loading vision statement&hellip;</p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn btn--primary">Explore the six collections</a>
+      <a href="#dashboard" class="btn btn--ghost">See the credit breakdown</a>
+    </div>
+  </div>
+  <div class="hero-spec" id="heroSpec" aria-label="Programme statistics"></div>
+</header>
+
+<main>
+
+  <section class="section section--mission" id="mission">
+    <div class="section-inner two-col">
+      <div class="mission-card">
+        <span class="tag-label">01 &mdash; Vision</span>
+        <p id="visionText"></p>
+      </div>
+      <div class="mission-card">
+        <span class="tag-label">02 &mdash; Mission</span>
+        <p id="missionText"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="outcomes">
+    <div class="section-inner">
+      <h2 class="section-title">Programme outcomes</h2>
+      <p class="section-sub">What every graduate of the collection is expected to carry forward.</p>
+      <div class="po-grid" id="poGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--collections" id="collections">
+    <div class="section-inner">
+      <h2 class="section-title">The six collections</h2>
+      <p class="section-sub">Every semester is a collection &mdash; browse the rack, then open a course to see its full pattern: objectives, units and outcomes.</p>
+
+      <div class="rack" id="rack" role="tablist" aria-label="Semester selector"></div>
+
+      <div class="semester-panel" id="semesterPanel">
+        <div class="semester-head">
+          <div>
+            <span class="semester-kicker" id="semKicker"></span>
+            <h3 class="semester-title" id="semTitle"></h3>
+          </div>
+          <div class="semester-stats" id="semStats"></div>
+        </div>
+
+        <div class="semester-body">
+          <div class="semester-chart-wrap">
+            <canvas id="semChart" height="260"></canvas>
+            <div class="legend" id="semLegend"></div>
+          </div>
+          <ul class="course-list" id="courseList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dashboard" id="dashboard">
+    <div class="section-inner">
+      <h2 class="section-title">Programme dashboard</h2>
+      <p class="section-sub">All six collections, measured out.</p>
+      <div class="dash-grid">
+        <div class="dash-card dash-card--wide">
+          <h3>Credits per semester</h3>
+          <canvas id="creditsBarChart" height="220"></canvas>
+        </div>
+        <div class="dash-card">
+          <h3>Course category weight</h3>
+          <canvas id="categoryDonutChart" height="220"></canvas>
+        </div>
+        <div class="dash-card">
+          <h3>Contact hours: Lecture vs. Practical</h3>
+          <canvas id="hoursChart" height="220"></canvas>
+        </div>
+        <div class="dash-card">
+          <h3>Total programme credits</h3>
+          <div class="big-number" id="totalCreditsNumber">0</div>
+          <p class="big-caption">across 6 semesters &middot; <span id="totalCoursesNumber">0</span> courses</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <p>Generated from the official B.Sc. (Fashion Design) CBCS course curriculum, Invertis University.</p>
+    <p class="footer-fine">Static site &middot; no build step &middot; open <code>index.html</code> or deploy via GitHub Pages.</p>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">&times;</button>
+    <span class="drawer-code" id="drawerCode"></span>
+    <h3 class="drawer-title" id="drawerTitle"></h3>
+    <div class="drawer-meta" id="drawerMeta"></div>
+
+    <div class="drawer-block" id="drawerPrereqBlock">
+      <h4>Prerequisite</h4>
+      <p id="drawerPrereq"></p>
+    </div>
+
+    <div class="drawer-block" id="drawerObjBlock">
+      <h4>Course objectives</h4>
+      <p id="drawerObjectives"></p>
+    </div>
+
+    <div class="drawer-block" id="drawerUnitsBlock">
+      <h4>Detailed syllabus</h4>
+      <div class="units-accordion" id="drawerUnits"></div>
+    </div>
+
+    <div class="drawer-block" id="drawerOutBlock">
+      <h4>Course outcomes</h4>
+      <p id="drawerOutcomes"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
